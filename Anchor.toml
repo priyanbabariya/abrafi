@@ -1,0 +1,21 @@
+[toolchain]
+package_manager = "yarn"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.devnet]
+cyberpunk = "8idTK5Qdy48gMR9zaszb74nBZf42zGGqgxNLcijX8qo3"
+native_token = "5wyPp6t5tKxUxJLdpxnegtqsQccWbKDrdKus5GUxdVd3"
+receipt_token = "AevimrVfZDGDCCDcRBQ5EdS8gaqBPf9mQpzr8m1jjzbU"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "devnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "npx jest"
