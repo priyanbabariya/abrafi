@@ -1,5 +1,5 @@
 import * as anchor from "@coral-xyz/anchor";
-import { Keypair, PublicKey } from "@solana/web3.js";
+import { Keypair } from "@solana/web3.js";
 import { ReceiptToken } from "../target/types/receipt_token";
 const IDL = require("../target/idl/receipt_token.json");
 import dotenv from "dotenv";
@@ -8,20 +8,14 @@ dotenv.config();
 
 jest.setTimeout(20000);
 
-describe("amoneyy", () => {
-  let AMONEYY_PROGRAM: anchor.Program<ReceiptToken>;
-  let AMONEYY_CONTERCT_ADDRESS: PublicKey;
+describe("receipt_token", () => {
+  let RECEIPT_TOKEN_PROGRAM: anchor.Program<ReceiptToken>;
   let provider: anchor.Provider;
   let connection: anchor.web3.Connection;
   let ownerKeypair: Keypair;
 
   beforeAll(async () => {
     try {
-      const receiptTokenContractAddress =
-        process.env.RECEIPT_TOKEN_ADDRESS;
-
-      AMONEYY_CONTERCT_ADDRESS = new PublicKey(receiptTokenContractAddress);
-
       connection = new anchor.web3.Connection(
         "https://api.devnet.solana.com",
         "confirmed"
@@ -38,7 +32,7 @@ describe("amoneyy", () => {
 
       anchor.setProvider(provider);
 
-      AMONEYY_PROGRAM = new anchor.Program<ReceiptToken>(IDL, provider);
+      RECEIPT_TOKEN_PROGRAM = new anchor.Program<ReceiptToken>(IDL, provider);
     } catch (error) {
       console.log(error, "error");
     }
@@ -47,7 +41,7 @@ describe("amoneyy", () => {
   it("should init pool", async () => {
     const fortisReceipt = anchor.web3.Keypair.generate();
     try {
-      const tx = await AMONEYY_PROGRAM.methods
+      const tx = await RECEIPT_TOKEN_PROGRAM.methods
         .init()
         .accounts({
           plateformOwner: ownerKeypair.publicKey,

@@ -6,9 +6,10 @@ resolution = true
 skip-lint = false
 
 [programs.devnet]
-cyberpunk = "8idTK5Qdy48gMR9zaszb74nBZf42zGGqgxNLcijX8qo3"
-native_token = "5wyPp6t5tKxUxJLdpxnegtqsQccWbKDrdKus5GUxdVd3"
-receipt_token = "AevimrVfZDGDCCDcRBQ5EdS8gaqBPf9mQpzr8m1jjzbU"
+fortis = "BX3HzgZREkmprhLYcVHqTgFhevXwQUHZ417Vvfdkxmv3"
+native_token = "CTLKW1ujxLp5JN4mFmqgy8Fmhng8RHqXMZfDEWFycFL9"
+receipt_token = "4v55fxLfG9x9js9MiDU1c3syutAnmUC1MsvU1DwZV26M"
+lend_token = "BX3HzgZREkmprhLYcVHqTgFhevXwQUHZ417Vvfdkxmv3"
 
 [registry]
 url = "https://api.apr.dev"

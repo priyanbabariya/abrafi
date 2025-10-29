@@ -5,8 +5,9 @@ use anchor_spl::{
     token_interface,
 };
 
-declare_id!("5wyPp6t5tKxUxJLdpxnegtqsQccWbKDrdKus5GUxdVd3");
+declare_id!("CTLKW1ujxLp5JN4mFmqgy8Fmhng8RHqXMZfDEWFycFL9");
 
+pub const USDC_TOKEN: Pubkey = pubkey!("ArPQMGVwpmW6ZrbhaCEcS7ViDWV28zGKwU3MA2YyxmZH");
 pub const FORTIS: Pubkey = pubkey!("94PegwFcThXWcEa4t4nrAHobmD6iSeLPJXpsebpQPM3k");
 
 #[program]
@@ -56,9 +57,9 @@ pub struct Mint<'info> {
     pub user: Signer<'info>,
     #[account(mut)]
     pub platform_owner: Signer<'info>,
-    #[account(init_if_needed, address = FORTIS, payer = platform_owner, mint::decimals = 0 , mint::authority = platform_owner)]
+    #[account(mut, address = FORTIS)]
     pub fortis: InterfaceAccount<'info, token_interface::Mint>,
-    #[account(mut)]
+    #[account(mut, address = USDC_TOKEN)]
     pub usdc: InterfaceAccount<'info, token_interface::Mint>,
     #[account(init_if_needed, payer = user, associated_token::mint = fortis, associated_token::authority = user, associated_token::token_program = token_program)]
     pub user_fortis_token_account: InterfaceAccount<'info, token_interface::TokenAccount>,

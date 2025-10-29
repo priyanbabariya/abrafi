@@ -9,7 +9,7 @@ use anchor_spl::{
     token_interface::{interest_bearing_mint_initialize, InterestBearingMintInitialize},
 };
 
-declare_id!("AevimrVfZDGDCCDcRBQ5EdS8gaqBPf9mQpzr8m1jjzbU");
+declare_id!("4v55fxLfG9x9js9MiDU1c3syutAnmUC1MsvU1DwZV26M");
 
 #[program]
 
